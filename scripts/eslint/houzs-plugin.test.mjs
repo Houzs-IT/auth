@@ -1,13 +1,12 @@
-import { createRequire } from 'node:module';
 import { describe, it } from 'node:test';
+import { RuleTester } from 'oxlint/plugins-dev';
 import { houzsPlugin } from './houzs-plugin.mjs';
 
-const { RuleTester } = createRequire(import.meta.url)('eslint');
 RuleTester.describe = describe;
 RuleTester.it = it;
 RuleTester.itOnly = it.only;
 
-const tester = new RuleTester({ languageOptions: { ecmaVersion: 'latest', sourceType: 'module' } });
+const tester = new RuleTester({ eslintCompat: true, languageOptions: { sourceType: 'module' } });
 const prose = [{ messageId: 'prose' }];
 
 tester.run('no-prose-comments', houzsPlugin.rules['no-prose-comments'], {
@@ -114,4 +113,11 @@ tester.run('no-abbreviated-names', houzsPlugin.rules['no-abbreviated-names'], {
     { code: 'function makeRunVM() {}', errors: [{ messageId: 'abbreviated' }] },
     { code: 'class LorryRunVM {}', errors: [{ messageId: 'abbreviated' }] },
   ],
+});
+
+const typescriptTester = new RuleTester({ eslintCompat: true, languageOptions: { sourceType: 'module', parserOptions: { lang: 'ts' } } });
+
+typescriptTester.run('no-as-never', houzsPlugin.rules['no-as-never'], {
+  valid: ['const n = value as number;', 'const n = value as unknown;'],
+  invalid: [{ code: 'const n = value as never;', errors: [{ messageId: 'asNever' }] }],
 });

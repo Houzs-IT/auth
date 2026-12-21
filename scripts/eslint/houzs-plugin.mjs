@@ -239,11 +239,27 @@ const noAbbreviatedNames = {
   },
 };
 
+const noAsNever = {
+  meta: {
+    type: 'problem',
+    schema: [],
+    messages: { asNever: '`as never` turns off the check that was about to help. Type the value instead.' },
+  },
+  create(context) {
+    return {
+      TSAsExpression(node) {
+        if (node.typeAnnotation.type === 'TSNeverKeyword') context.report({ node, messageId: 'asNever' });
+      },
+    };
+  },
+};
+
 export const houzsPlugin = {
   meta: { name: 'houzs' },
   rules: {
     'no-prose-comments': noProseComments,
     'no-imperative-timers': noImperativeTimers,
     'no-abbreviated-names': noAbbreviatedNames,
+    'no-as-never': noAsNever,
   },
 };
