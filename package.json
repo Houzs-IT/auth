@@ -1,0 +1,38 @@
+{
+  "name": "@houzs-it/auth",
+  "version": "0.1.0",
+  "description": "The Houzs session pass and the access checks built on it, shared by the Houzs ERP and the Houzs TMS.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "eslint --max-warnings 0 .",
+    "test": "vitest run",
+    "test:rules": "node --test scripts/eslint/houzs-plugin.test.mjs scripts/checks.test.mjs",
+    "check:size": "node scripts/check-file-size.mjs"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}
