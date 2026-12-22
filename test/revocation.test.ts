@@ -54,9 +54,9 @@ describe('passIsRevoked', () => {
     await revokeUser(store, 42, NOW);
     const getOnly: RevocationReader = { get: (key) => store.get(key) };
     expect(await passIsRevoked(getOnly, 42, 'abc', NOW - 1)).toBe(true);
-    // @ts-expect-error -- a get-only store cannot record a user's sign-out
+    // @ts-expect-error get-only stores cannot record a user's sign-out
     await revokeUser(getOnly, 7, NOW);
-    // @ts-expect-error -- a get-only store cannot record a session's sign-out
+    // @ts-expect-error get-only stores cannot record a session's sign-out
     await revokeSession(getOnly, 'def', NOW);
     expect([...store.entries.keys()]).toEqual(['sess:revoked-uid:42']);
   });
