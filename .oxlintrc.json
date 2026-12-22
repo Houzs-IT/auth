@@ -21,7 +21,7 @@
       "files": [
         "src/**/*.ts",
         "test/**/*.ts",
-        "vitest.config.ts"
+        "./vitest.config.ts"
       ],
       "rules": {
         "no-var": "error",
@@ -124,7 +124,7 @@
         "typescript/use-unknown-in-catch-callback-variable": "error",
         "no-array-constructor": "error",
         "no-unused-expressions": "error",
-        "no-unused-vars": ["error", { "varsIgnorePattern": "^$", "argsIgnorePattern": "^$" }],
+        "no-unused-vars": ["error", { "varsIgnorePattern": "", "argsIgnorePattern": "" }],
         "no-useless-constructor": "error",
         "houzs/no-prose-comments": "error",
         "houzs/no-imperative-timers": "error",
