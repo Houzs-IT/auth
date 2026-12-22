@@ -4,7 +4,7 @@
     "typeAware": true
   },
   "jsPlugins": [
-    "./scripts/oxlint/houzs.mjs"
+    "./scripts/oxlint/houzs-plugin.mjs"
   ],
   "categories": {
     "correctness": "off"

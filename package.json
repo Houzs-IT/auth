@@ -26,7 +26,7 @@
     "typecheck": "tsc --noEmit -p .",
     "lint": "oxlint --report-unused-disable-directives-severity=error --deny-warnings",
     "test": "vitest run",
-    "test:rules": "node --test scripts/eslint/houzs-plugin.test.mjs scripts/checks.test.mjs",
+    "test:rules": "node --test scripts/oxlint/houzs-plugin.test.mjs scripts/oxlint/config.test.mjs scripts/checks.test.mjs",
     "check:size": "node scripts/check-file-size.mjs"
   },
   "devDependencies": {
