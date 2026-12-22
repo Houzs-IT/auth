@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { REVOKE_TTL_SECONDS, passIsRevoked, revokeSession, revokeUser, sessionIdFor } from '../src/index.js';
+import { REVOKE_TTL_SECONDS, passIsRevoked, revokeSession, revokeUser, sessionIdFor, type RevocationReader } from '../src/index.js';
 import { MemoryStore, NOW, failingStore } from './helpers.js';
 
 describe('sessionIdFor', () => {
@@ -47,6 +47,18 @@ describe('passIsRevoked', () => {
     const store = new MemoryStore();
     await revokeSession(store, 'abc', NOW);
     expect(await passIsRevoked(store, 42, null, NOW - 1)).toBe(false);
+  });
+
+  it('reads a store that can only get, and recording a sign-out needs one that can put', async () => {
+    const store = new MemoryStore();
+    await revokeUser(store, 42, NOW);
+    const getOnly: RevocationReader = { get: (key) => store.get(key) };
+    expect(await passIsRevoked(getOnly, 42, 'abc', NOW - 1)).toBe(true);
+    // @ts-expect-error -- a get-only store cannot record a user's sign-out
+    await revokeUser(getOnly, 7, NOW);
+    // @ts-expect-error -- a get-only store cannot record a session's sign-out
+    await revokeSession(getOnly, 'def', NOW);
+    expect([...store.entries.keys()]).toEqual(['sess:revoked-uid:42']);
   });
 
   it('fails open when the store is missing or fails', async () => {

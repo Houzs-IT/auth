@@ -1,5 +1,5 @@
 import { PassRefusal } from './refusals.js';
-import { passIsRevoked, sessionIdFor, type RevocationStore } from './revocation.js';
+import { passIsRevoked, sessionIdFor, type RevocationReader } from './revocation.js';
 import { verifySessionToken, type SessionClaims } from './token.js';
 
 /** The fields every session pass carries, whatever its version. */
@@ -15,7 +15,7 @@ export interface PassCheck {
   pass: string;
   loginToken: string;
   signingKey: string;
-  revocations: RevocationStore | null;
+  revocations: RevocationReader | null;
   nowMs: number;
   minVersion: number;
 }

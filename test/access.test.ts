@@ -68,4 +68,12 @@ describe('hasPositionCapability', () => {
     expect(hasPositionCapability({ permissions: [], position_capabilities: ['scm.do.load'] }, PositionCapability.DO_LOAD)).toBe(true);
     expect(hasPositionCapability({ permissions: [], position_capabilities: null }, PositionCapability.DO_LOAD)).toBe(false);
   });
+
+  it.each([
+    [PositionCapability.DO_COURIER_VIEW, 'scm.do.courier_view'],
+    [PositionCapability.DO_COURIER_MANAGE, 'scm.do.courier_manage'],
+  ])('knows the courier capability %s by its ERP key, and only that key grants it', (capability, key) => {
+    expect(hasPositionCapability({ permissions: [], position_capabilities: [key] }, capability)).toBe(true);
+    expect(hasPositionCapability({ permissions: [], position_capabilities: ['scm.do.load', 'scm.do.dispatch'] }, capability)).toBe(false);
+  });
 });
