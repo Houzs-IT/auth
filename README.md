@@ -7,7 +7,7 @@ The Houzs session pass and the access checks built on it, shared by the Houzs ER
 From the file attached to each GitHub Release. The repo is public, so no token is needed.
 
 ```json
-"@houzs-it/auth": "https://github.com/Houzs-IT/auth/releases/download/v0.1.0/houzs-it-auth-0.1.0.tgz"
+"@houzs-it/auth": "https://github.com/Houzs-IT/auth/releases/download/v0.2.0/houzs-it-auth-0.2.0.tgz"
 ```
 
 `dist/` is not in Git, so installing from a Git tag gives a package with nothing to run.
@@ -17,7 +17,7 @@ From the file attached to each GitHub Release. The repo is public, so no token i
 | Area | Exports |
 | --- | --- |
 | Signed tokens (`hst1.`) | `signSessionToken`, `verifySessionToken`, `SESSION_TOKEN_PREFIX` |
-| Sign-out list in Workers KV | `sessionIdFor`, `revokeSession`, `revokeUser`, `passIsRevoked`, `REVOKE_TTL_SECONDS` |
+| Sign-out list in Workers KV | `sessionIdFor`, `revokeSession`, `revokeUser`, `passIsRevoked`, `REVOKE_TTL_SECONDS`. Checking needs only a `RevocationReader` (get); recording a sign-out needs a `RevocationStore` (get and put), which only the ERP uses |
 | Session pass | `checkPass` (signed, current, version, own login token, not revoked), `PassRefusal` |
 | Access rules | `isSalesCohort`, `hasScmUmbrella`, `scmAreaEnforced`, `hasPositionCapability`, `areaMeets`, `AccessLevel`, `PositionCohort`, `PositionCapability` |
 

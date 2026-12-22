@@ -13,10 +13,14 @@ if (!accepted.ok || refused.reason !== PassRefusal.BAD_SIGNATURE) throw new Erro
 `;
 
 const TYPED = `
-import { isSalesCohort } from '@houzs-it/auth';
+import { isSalesCohort, passIsRevoked, revokeUser, type RevocationReader } from '@houzs-it/auth';
 export const sales: boolean = isSalesCohort({ department_name: 'Sales' });
 // @ts-expect-error a number is not a user
 isSalesCohort(5);
+const reader: RevocationReader = { get: async () => null };
+export const revoked: Promise<boolean> = passIsRevoked(reader, 1, null, 1);
+// @ts-expect-error a get-only store cannot record a sign-out
+void revokeUser(reader, 1, 1);
 `;
 
 const folder = mkdtempSync(join(tmpdir(), 'houzs-auth-'));

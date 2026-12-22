@@ -1,6 +1,10 @@
-/** The part of a Workers KV namespace the revocation list uses. */
-export interface RevocationStore {
+/** The sign-out list for a system that only checks passes: it can read the list, never write it. */
+export interface RevocationReader {
   get(key: string): Promise<string | null>;
+}
+
+/** The sign-out list for the system that owns sign-in (the ERP), which also records sign-outs. */
+export interface RevocationStore extends RevocationReader {
   put(key: string, value: string, options: { expirationTtl: number }): Promise<void>;
 }
 
@@ -37,7 +41,7 @@ export async function revokeUser(store: RevocationStore | null, userId: number, 
 }
 
 /** True when the pass was issued (`issuedAtMs`) before its user or its session was revoked. Fails open: no store or a store error means not revoked. */
-export async function passIsRevoked(store: RevocationStore | null, userId: number, sessionId: string | null, issuedAtMs: number): Promise<boolean> {
+export async function passIsRevoked(store: RevocationReader | null, userId: number, sessionId: string | null, issuedAtMs: number): Promise<boolean> {
   if (!store) return false;
   try {
     const [userRevokedAt, sessionRevokedAt] = await Promise.all([

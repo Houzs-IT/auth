@@ -1,6 +1,6 @@
 {
   "name": "@houzs-it/auth",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The Houzs session pass and the access checks built on it, shared by the Houzs ERP and the Houzs TMS.",
   "license": "UNLICENSED",
   "type": "module",
