@@ -21,6 +21,8 @@ export enum PositionCapability {
   DO_DISPATCH = 'scm.do.dispatch',
   DO_REVERT = 'scm.do.revert',
   DO_PROBLEMS = 'scm.do.problems',
+  DO_COURIER_VIEW = 'scm.do.courier_view',
+  DO_COURIER_MANAGE = 'scm.do.courier_manage',
   INVOICE_ISSUE = 'scm.invoice.issue',
   GRN_POST = 'scm.grn.post',
   TRANSFER_ACKNOWLEDGE = 'scm.transfer.acknowledge',
